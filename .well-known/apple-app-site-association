@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5D3DKL6XGK.com.nelsonthegr8.flipside"],
+        "components": [
+          { "/": "/flipside/challenge*", "comment": "Challenges from a friend" }
+        ]
+      }
+    ]
+  }
+}
