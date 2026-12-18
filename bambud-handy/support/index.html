@@ -28,13 +28,24 @@
 
   <h3>What do I need?</h3>
   <p>A running <a href="https://github.com/maziggy/bambuddy">Bambuddy</a> server that your printers are added to,
-  and an API key from it (Bambuddy → Settings → API Keys). Turn on <strong>Control printer</strong> for the key if
-  you want to pause, stop or start prints from the app. Want to look around first? Tap <strong>Try demo mode</strong>
-  on the connect screen.</p>
+  and an API key from it (Bambuddy → Settings → API Keys). The app's <strong>Getting started</strong> guide
+  (Me → Getting started guide) lists the permissions to turn on for the key and what each one is for. Want to look
+  around first? Tap <strong>Try demo mode first</strong> on the Getting started screen.</p>
+
+  <h3>Is it safe to connect over HTTP?</h3>
+  <p>On your home network it's common, but HTTP isn't encrypted: another device on the same Wi-Fi could read your
+  API key. Give the key only the permissions the app needs, and use HTTPS or a VPN if you can. If you think a key
+  leaked, delete it in Bambuddy and make a new one.</p>
 
   <h3>Can I use it away from home?</h3>
   <p>Yes, if your phone can reach your Bambuddy server: over a VPN (such as Tailscale or WireGuard) or an HTTPS
   address you've set up for it.</p>
+
+  <h3>How do adjustable models work?</h3>
+  <p>Some MakerWorld models are made in OpenSCAD and can be changed: tap <strong>Customize</strong> on the model.
+  You need to be signed in to Bambu Cloud (Me → Bambu Cloud) so the app can open the model's file. The first time,
+  the app downloads the free OpenSCAD engine (about 3 MB); after that, models build on your phone in a second or
+  two. Printing your version needs a slicer set up in Bambuddy.</p>
 
   <h3>Printing from MakerWorld says it needs a Bambu sign-in</h3>
   <p>Bambuddy downloads MakerWorld models with your Bambu Lab account. Sign in under Me → Bambu Cloud and allow it
