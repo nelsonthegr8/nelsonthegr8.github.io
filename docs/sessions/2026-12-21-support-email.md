@@ -6,7 +6,7 @@
 - nelsonthegr8.github.io `feat/support-email` 64bb5e4: BamBud, Idle Trader, Pop Street support + privacy pages (email, 90-day line, Dec 19 2026 dates). Fast-forwarded into main, live.
 - flipside-site 70fb0e2 and pocketed-legal 998781b: merged to main, live.
 - snugglebook-ios `support-email` 8ce3b64 (site/ only): pushed, NOT merged, so not live.
-- ticket-watcher main = 49eda52 (Dec 22: cacfb26 reads info blocks Gmail joined onto a few lines; Snugglebook repo renamed). Before that, cee43c5:
+- ticket-watcher main = 9729ccb (Dec 22: merged tickets collect repeats, aw 830139e shows +N for them; cacfb26 reads info blocks Gmail joined onto a few lines; Snugglebook repo renamed). Before that, cee43c5:
   - IP changed to 192.168.1.223.
   - Retention now counts 90 days from arrival.
   - Flood hold: 20 an hour from all senders (FLOOD_PER_HOUR).
@@ -26,7 +26,7 @@
 - Spec fix: report-format.md now lists Snugglebook's repo as snugglebook-ios.
 
 ## Not done / next
-1. Watcher, next update: send "+N more" repeats for merged tickets too (now only for filed ones; found by aw ticket-desk).
+1. Nelson: deploy watcher 9729ccb (merged tickets collect repeats) with the usual container steps; aw side is merged and installed (830139e).
 2. Merge snugglebook-ios `support-email` when that app goes live.
 3. Updating the container later: log in to gh and ghcr, pull, `docker compose pull && up -d`, then log out of both.
 4. App follow-ups are Nelson's, in each app's chat:
