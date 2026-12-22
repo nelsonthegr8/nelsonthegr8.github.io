@@ -6,13 +6,13 @@
 - nelsonthegr8.github.io `feat/support-email` 64bb5e4: BamBud, Idle Trader, Pop Street support + privacy pages (email, 90-day line, Dec 19 2026 dates). Fast-forwarded into main, live.
 - flipside-site 70fb0e2 and pocketed-legal 998781b: merged to main, live.
 - snugglebook-ios `support-email` 8ce3b64 (site/ only): pushed, NOT merged, so not live.
-- ticket-watcher main = cee43c5:
+- ticket-watcher main = 49eda52 (Dec 22: cacfb26 reads info blocks Gmail joined onto a few lines; Snugglebook repo renamed). Before that, cee43c5:
   - IP changed to 192.168.1.223.
   - Retention now counts 90 days from arrival.
   - Flood hold: 20 an hour from all senders (FLOOD_PER_HOUR).
   - scripts/gmail/purge-old-mail.gs: trashes mail after 60 days, so it's gone by day 90.
   - 48 tests pass. Image pushed to ghcr.io as :latest, :1.0.0 and :cee43c5 (private).
-- Proxmox container 192.168.1.223: on main cee43c5, running the ghcr image (sha256:0a073468a549), healthy; gh and ghcr logged out. Gmail app password and API token in /opt/ticket-watcher/.env. Apps Script installed in the support account.
+- Proxmox container 192.168.1.223: on main 49eda52, running the ghcr image (sha256:2b846addc8c8), healthy; gh and ghcr logged out. Gmail app password and API token in /opt/ticket-watcher/.env. Apps Script installed in the support account.
 - Live test: 8 apps' reports were routed and categorised correctly. The live rate limit quarantined the rude ones. The flood simulation is in the scratchpad (gone after reboot).
 - Findings were sent to each app's session (status as of Dec 21; Nelson now follows them up in each app's chat):
   - Snugglebook: fixed and pushed (27a591e).
@@ -26,7 +26,7 @@
 - Spec fix: report-format.md now lists Snugglebook's repo as snugglebook-ios.
 
 ## Not done / next
-1. Watcher: apps.py still says babypeek-ios (GitHub redirects). Fix in the next update.
+1. Watcher, next update: send "+N more" repeats for merged tickets too (now only for filed ones; found by aw ticket-desk).
 2. Merge snugglebook-ios `support-email` when that app goes live.
 3. Updating the container later: log in to gh and ghcr, pull, `docker compose pull && up -d`, then log out of both.
 4. App follow-ups are Nelson's, in each app's chat:
@@ -35,6 +35,7 @@
    - Scribblitz hasn't replied.
 
 ## Decisions
+- Gmail filter "app info please keep this" -> never Spam (Nelson adds it). Desk cards + gh issues live in aw (feat/ticket-desk, merged).
 - The watcher/support session doesn't relay to app sessions (Nelson, Dec 21): he handles each app in its own chat.
 - Report-by-email adds no App Privacy change.
 - A copied report (no Mail) counts toward the in-app limits, and refusal text must not claim "we have it".
@@ -44,6 +45,7 @@
 - Pocketd dropped google_fonts rather than bundling Inter (the app always showed the system font).
 
 ## Gotchas
+- A fresh `gh auth login` has no read:packages: `gh auth refresh -h github.com -s read:packages` before docker login.
 - Xcode 27 has no Simulator.app (DeviceHub can't be clicked by computer use). Use XCUITest or Flutter integration tests.
 - Simulator pasteboards sync with the Mac clipboard. Match the subject when capturing, and don't run them in parallel blindly.
 - zsh: `$I:latest` is read as the `:l` modifier. Write `${I}:latest`.
