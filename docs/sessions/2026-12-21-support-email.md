@@ -12,9 +12,9 @@
   - Flood hold: 20 an hour from all senders (FLOOD_PER_HOUR).
   - scripts/gmail/purge-old-mail.gs: trashes mail after 60 days, so it's gone by day 90.
   - 48 tests pass. Image pushed to ghcr.io as :latest, :1.0.0 and :cee43c5 (private).
-- Proxmox container 192.168.1.223: watcher running, healthy. Gmail app password and API token in /opt/ticket-watcher/.env. Apps Script installed in the support account.
+- Proxmox container 192.168.1.223: on main cee43c5, running the ghcr image (sha256:0a073468a549), healthy; gh and ghcr logged out. Gmail app password and API token in /opt/ticket-watcher/.env. Apps Script installed in the support account.
 - Live test: 8 apps' reports were routed and categorised correctly. The live rate limit quarantined the rude ones. The flood simulation is in the scratchpad (gone after reboot).
-- Findings were sent to each app's session:
+- Findings were sent to each app's session (status as of Dec 21; Nelson now follows them up in each app's chat):
   - Snugglebook: fixed and pushed (27a591e).
   - Flip Side: fixed, local, build 11.
   - BamBud: fixed, local (2d09499).
@@ -26,19 +26,16 @@
 - Spec fix: report-format.md now lists Snugglebook's repo as snugglebook-ios.
 
 ## Not done / next
-1. Nelson, in the container:
-   - `gh auth token | docker login ghcr.io -u nelsonthegr8 --password-stdin`
-   - `git checkout main && git pull && docker compose pull && docker compose up -d`
-   - Then `docker logout ghcr.io` and `gh auth logout`.
-   - The saved ghcr login is refused ("denied"); gh's token has read:packages.
-   - Afterwards: `curl http://192.168.1.223:8085/health` with the bearer API_TOKEN.
-2. Flip Side's report from the Duo never reached Gmail (no mail since Dec 19 in any folder). Nelson to check the Duo's Outbox and Sent, resend, then confirm a ticket with log.txt.
-3. Nelson's yes or no in the app chats: Pocketd submit, Flip Side build 11, BamBud new build, Crease Pilot commit.
-4. Watcher: apps.py still says babypeek-ios (GitHub redirects). Fix in the next update.
-5. Merge snugglebook-ios `support-email` when that app goes live.
-6. Scribblitz: set supportPage, model names and refusal wording (sent, no reply).
+1. Watcher: apps.py still says babypeek-ios (GitHub redirects). Fix in the next update.
+2. Merge snugglebook-ios `support-email` when that app goes live.
+3. Updating the container later: log in to gh and ghcr, pull, `docker compose pull && up -d`, then log out of both.
+4. App follow-ups are Nelson's, in each app's chat:
+   - Flip Side Duo resend: the Dec 21 report never reached Gmail.
+   - Approvals: Pocketd submit, Flip Side build 11, BamBud build, Crease Pilot commit.
+   - Scribblitz hasn't replied.
 
 ## Decisions
+- The watcher/support session doesn't relay to app sessions (Nelson, Dec 21): he handles each app in its own chat.
 - Report-by-email adds no App Privacy change.
 - A copied report (no Mail) counts toward the in-app limits, and refusal text must not claim "we have it".
 - Model names come from Xcode's device_traits.db. Snugglebook's table is the reference.
@@ -52,7 +49,7 @@
 - zsh: `$I:latest` is read as the `:l` modifier. Write `${I}:latest`.
 - The watcher's IMAP checks drop on and off (EOF, timeouts, DNS). They recover on their own, and mail is picked up later.
 - MFMailComposeViewController "sent" only means queued, not delivered.
-- The container's TicketWatcher repo was on fix/retention-flood. Don't run `docker compose pull` there without re-login (see next step 1).
+- The container's old saved ghcr login was refused ("denied"); `gh auth token | docker login ghcr.io ...` fixed it.
 
 ## Workers
 - No aw workers. Subagents wrote throwaway XCUITest/Flutter tests in scratch worktrees; all were removed, and nothing was merged.
