@@ -2,9 +2,25 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["5D3DKL6XGK.com.nelsonthegr8.flipside"],
+        "appIDs": [
+          "5D3DKL6XGK.com.nelsonthegr8.flipside"
+        ],
         "components": [
-          { "/": "/flipside/challenge*", "comment": "Challenges from a friend" }
+          {
+            "/": "/flipside/challenge*",
+            "comment": "Challenges from a friend"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "5D3DKL6XGK.com.nelsonthegr8.popstreettycoon"
+        ],
+        "components": [
+          {
+            "/": "/pop-street-tycoon/join*",
+            "comment": "Invites to a co-op shift"
+          }
         ]
       }
     ]

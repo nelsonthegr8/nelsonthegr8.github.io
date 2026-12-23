@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join my shift in Pop Street Tycoon</title>
+  <meta name="description" content="A friend wants you in their shop. Tap to join their co-op shift.">
+  <meta property="og:title" content="Join my shift in Pop Street Tycoon">
+  <meta property="og:description" content="A friend wants you in their shop. Tap to join their co-op shift.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .code { font-size: 2.6rem; font-weight: 800; letter-spacing: .12em; margin: .2em 0; }
+    .open { display: inline-block; padding: 16px 28px; border-radius: 16px; background: #43a047; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icon.svg" alt="Pop Street Tycoon icon">
+    <div>
+      <h1>Join your friend's shift</h1>
+      <p class="muted" style="margin:0">Pop Street Tycoon</p>
+    </div>
+  </header>
+  <div id="invite" hidden>
+    <p>Shift code</p>
+    <p class="code" id="code"></p>
+    <p><a class="open" id="open" href="#">Open the game</a></p>
+  </div>
+  <p id="none" hidden>This invite has no shift code in it. Ask your friend to send it again.</p>
+  <p class="muted">Don't have the game yet? <a href="https://apps.apple.com/app/id6837062505">Get Pop Street Tycoon on the App Store</a>,
+  finish the short tutorial, then tap the invite again. Your friend's game has to stay open while you join.</p>
+</main>
+<script>
+  // Only a plain code (4 to 10 letters and digits) is ever used from the link.
+  var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+  if (/^[A-Z0-9]{4,10}$/.test(code)) {
+    var link = 'popstreet://join?code=' + code;
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = link;
+    document.getElementById('invite').hidden = false;
+    location.href = link;
+  } else document.getElementById('none').hidden = false;
+</script>
+</body>
+</html>
