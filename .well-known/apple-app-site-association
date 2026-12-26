@@ -20,6 +20,10 @@
           {
             "/": "/pop-street-tycoon/join*",
             "comment": "Invites to a co-op shift"
+          },
+          {
+            "/": "/pop-street-tycoon/friend*",
+            "comment": "Friend codes"
           }
         ]
       }
