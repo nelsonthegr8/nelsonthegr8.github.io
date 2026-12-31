@@ -1,0 +1,52 @@
+/* Invite pages (join/ and friend/): the order ticket the owner picked, 2026-12-31. Prototype: docs/prototypes/invite-page in the game repo. */
+@font-face{font-family:Fredoka;font-weight:600;src:url(Fredoka-SemiBold.ttf)}
+@font-face{font-family:Fredoka;font-weight:700;src:url(Fredoka-Bold.ttf)}
+:root{--ink:#3b2430;--cream:#fff6e6;--red:#e5392d;--redlip:#a3221a;--blue:#1c7fdb;--bluelip:#0f4f93;--road:#4f4657}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;font:600 17px/1.45 Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;color:var(--ink);background:#ffc83d;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,p,ol,ul{margin:0}
+h1{font-size:clamp(34px,9.4vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 4px var(--ink)}
+
+.btn{display:block;width:100%;max-width:360px;min-height:64px;border:4px solid var(--ink);border-radius:22px;background:var(--red);color:#fff;font-size:24px;font-weight:700;line-height:1.1;padding:15px 20px 14px;text-align:center;text-decoration:none;box-shadow:inset 0 -7px 0 var(--redlip),0 5px 0 rgba(59,36,48,.35)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 -3px 0 var(--redlip)}
+.btn.blue{background:var(--blue);box-shadow:inset 0 -7px 0 var(--bluelip),0 5px 0 rgba(0,0,0,.3)}
+.code{display:flex;justify-content:center;gap:5px;width:100%;border:0;background:none;padding:0;color:var(--ink)}
+.code i{font-style:normal;flex:1 1 0;max-width:52px;aspect-ratio:4/5;display:grid;place-items:center;background:#fff;border:3px solid var(--ink);border-radius:11px;font-weight:700;font-size:clamp(20px,8vw,36px);line-height:1;box-shadow:inset 0 -5px 0 #ecd9bd}
+.code.long i{font-size:clamp(17px,5.6vw,28px);border-radius:8px;border-width:2.5px}
+.code.long i:nth-child(4){margin-right:7px}
+.copy{border:0;background:none;color:inherit;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+.said{min-height:0;font-size:16px}
+
+.new{max-width:430px;margin:auto;display:grid;justify-items:center;gap:16px;text-align:center}
+.new h2,.new small,.b p{text-wrap:balance}
+.new h2{font-size:28px;line-height:1.1}
+.new ol{list-style:none;padding:0;width:100%;display:grid;gap:8px;text-align:left}
+.new li{background:#645a6d;border-radius:16px;padding:11px 16px}
+.new small{font-size:15px;color:#f1e8f3}
+
+/* B: order ticket */
+.b{min-height:100vh;background:#ffc83d;position:relative;overflow:hidden}
+.b::before{content:"";position:absolute;left:50%;top:330px;width:2600px;height:2600px;translate:-50% -50%;background:repeating-conic-gradient(#ffdc72 0 9deg,#ffc83d 9deg 18deg)}
+.b .in{position:relative;max-width:430px;margin:auto;padding:0 16px 40px;display:grid;justify-items:center;gap:20px;text-align:center}
+.b .rail{position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(#d9dde2,#9aa1ab);border-bottom:4px solid var(--ink)}
+.b .ticket{position:relative;width:100%;padding:18px 18px 16px;display:grid;justify-items:center;gap:12px;background:#fffdf7}
+.b .ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 15'%3E%3Cpath d='M0 0h28L14 15z' fill='%23fffdf7'/%3E%3C/svg%3E") 0 0/28px 15px}
+.b .shade{width:100%;padding-bottom:15px;filter:drop-shadow(0 7px 0 rgba(120,70,0,.35));margin:10px 0 0}
+.b .top{width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px dashed #c9b79d;padding:12px 0 10px;font-size:16px}
+.b .top b{color:var(--redlip);font-size:20px}
+.b .lines{width:100%;list-style:none;padding:0;text-align:left;font-size:18px}
+.b .lines li{display:flex;align-items:center;gap:12px;padding:3px 0}
+.b .lines img{width:42px;height:38px;object-fit:contain;flex:none}
+.b .box{width:100%;border-top:3px dashed #c9b79d;padding-top:12px}
+.b .crew{position:relative;width:100%;height:136px;margin:-12px 0 -26px;overflow:hidden}
+.b .crew img{position:absolute;bottom:-52px;height:180px}
+.b .crew img:nth-child(1){left:2%;height:162px}.b .crew img:nth-child(2){left:50%;translate:-50%}.b .crew img:nth-child(3){right:-2%;height:167px}
+.b .btn{position:relative;z-index:2}
+.b .new{position:relative;background:var(--cream);border:4px solid var(--ink);border-radius:24px;padding:20px 16px;gap:14px}
+.b .new li{background:#ffe7b3}.b .new small{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

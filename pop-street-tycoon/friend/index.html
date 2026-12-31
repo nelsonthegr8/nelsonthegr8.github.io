@@ -8,41 +8,39 @@
   <meta property="og:title" content="Add me in Pop Street Tycoon">
   <meta property="og:description" content="See when your friend is online, work in each other's shops and race for the most money each week.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffc83d">
   <link rel="icon" href="../icon.svg">
-  <link rel="stylesheet" href="/styles.css">
-  <style>
-    .code { font-size: 2.6rem; font-weight: 800; letter-spacing: .12em; margin: .2em 0; }
-    .open { display: inline-block; padding: 16px 28px; border-radius: 16px; background: #43a047; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-  </style>
+  <link rel="stylesheet" href="../invite/invite.css">
 </head>
-<body>
-<main>
-  <header>
-    <img src="../icon.svg" alt="Pop Street Tycoon icon">
-    <div>
-      <h1>Add your friend</h1>
-      <p class="muted" style="margin:0">Pop Street Tycoon</p>
-    </div>
-  </header>
-  <div id="invite" hidden>
-    <p>Friend code</p>
-    <p class="code" id="code"></p>
-    <p><a class="open" id="open" href="#">Open the game</a></p>
+<body data-what="friend" data-pattern="^[A-Z]{4}[0-9]{1,8}$">
+<main class="b">
+  <div class="rail"></div>
+  <div class="in">
+    <div class="shade"><div class="ticket">
+      <div class="top"><b class="ok">New friend!</b><b class="lost" hidden>Oops!</b><span>Pop Street Tycoon</span></div>
+      <h1 class="ok">Let’s be friends!</h1><h1 class="lost" hidden>This link lost its code</h1>
+      <p class="ok">See who’s online, and race for the most money each week.</p><p class="lost" hidden>Ask your friend to send it again.</p>
+      <ul class="lines">
+        <li class="ok"><img src="../invite/donut.webp" alt="">1 friend to work with</li>
+        <li class="ok"><img src="../invite/coffee.webp" alt="">1 weekly money race</li>
+        <li class="lost" hidden><img src="../invite/burger.webp" alt="">1 new invite, please</li>
+      </ul>
+      <div class="box ok">
+        <p>Friend code</p>
+        <button class="code" id="code"></button>
+        <button class="copy" id="copy">Copy code</button>
+      </div>
+    </div></div>
+    <div class="crew"><img src="../invite/king.webp" alt=""><img src="../invite/duke.webp" alt=""><img src="../invite/racer.webp" alt=""></div>
+    <a class="btn ok" id="open" href="#">Add friend</a>
+    <section class="new">
+      <h2>Don’t have the game yet?</h2>
+      <ol><li>1. Get Pop Street Tycoon</li><li>2. Play the short tutorial</li><li>3. Tap this link again</li></ol>
+      <a class="btn blue" href="https://apps.apple.com/app/id6837062505">Get it on the App Store</a>
+      <small>You can also type the code in the game under CO-OP, then FRIENDS.</small>
+    </section>
   </div>
-  <p id="none" hidden>This link has no friend code in it. Ask your friend to send it again.</p>
-  <p class="muted">Don't have the game yet? <a href="https://apps.apple.com/app/id6837062505">Get Pop Street Tycoon on the App Store</a>,
-  finish the short tutorial, then tap this link again. You can also enter the code in the game under CO-OP &gt; FRIENDS.</p>
 </main>
-<script>
-  // Only a friend code (4 letters, then digits) is ever used from the link.
-  var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
-  if (/^[A-Z]{4}[0-9]{1,8}$/.test(code)) {
-    var link = 'popstreet://friend?code=' + code;
-    document.getElementById('code').textContent = code;
-    document.getElementById('open').href = link;
-    document.getElementById('invite').hidden = false;
-    location.href = link;
-  } else document.getElementById('none').hidden = false;
-</script>
+<script src="../invite/invite.js"></script>
 </body>
 </html>
